@@ -68,6 +68,7 @@ button, input, textarea { font: inherit; }
 .nav { position: relative; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .nav-actions { display: flex; align-items: center; flex-direction: row-reverse; gap: 14px; }
 .theme-toggle { display: inline-grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; transition: border-color .2s, background .2s, color .2s, transform .2s; }
+.fixed-theme-toggle { position: fixed; top: 18px; right: 18px; z-index: 2147483001; box-shadow: 0 8px 24px rgba(24,32,51,.12); }
 .theme-toggle:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
 .theme-icon { font: 600 1.05rem 'JetBrains Mono', monospace; line-height: 1; }
 .logo { display: flex; align-items: center; gap: 12px; }
@@ -121,7 +122,7 @@ h1 em, h2 em { color: var(--gold); font-family: inherit; font-style: normal; }
 .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
 .project-card { position: relative; min-height: 340px; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); transition: transform .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
 .project-card:hover { border-color: var(--teal); transform: translateY(-6px); box-shadow: 0 24px 50px -24px rgba(32,42,38,.24); }
-.card-background { position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgba(200,94,61,.12), transparent 55%), radial-gradient(circle at 75% 75%, rgba(40,106,87,.12), transparent 55%); opacity: .7; }
+.card-background { position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%, rgba(82,104,217,.14), transparent 55%), radial-gradient(circle at 75% 75%, rgba(22,131,155,.12), transparent 55%); opacity: .7; }
 .card-content { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100%; padding: 26px; }
 .project-top { display: flex; justify-content: space-between; color: var(--text-faint); }
 .project-number { font: .9rem 'JetBrains Mono', monospace; }
@@ -1282,7 +1283,7 @@ h1 { font-size: clamp(3.5rem, 8vw, 7rem); letter-spacing: -.075em; }
   padding: clamp(28px, 4vw, 48px);
   border: 1px solid rgba(40,106,87,.16);
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(40,106,87,.08), rgba(200,94,61,.055) 55%, rgba(255,253,248,.92));
+  background: linear-gradient(135deg, rgba(22,131,155,.08), rgba(82,104,217,.055) 55%, rgba(255,255,255,.92));
 }
 .stats-grid { gap: 12px; }
 .stat-card { border-radius: 14px; background: rgba(255,253,248,.84); }
@@ -1311,7 +1312,7 @@ h1 { font-size: clamp(3.5rem, 8vw, 7rem); letter-spacing: -.075em; }
   color: var(--text);
   background:
     radial-gradient(ellipse at 28% 52%, rgba(40,106,87,.12), transparent 28rem),
-    radial-gradient(ellipse at 82% 17%, rgba(200,94,61,.09), transparent 32rem),
+    radial-gradient(ellipse at 82% 17%, rgba(82,104,217,.09), transparent 32rem),
     var(--bg);
   opacity: 0;
   visibility: hidden;
@@ -1386,10 +1387,10 @@ body.welcome-active .welcome-screen { opacity: 1; visibility: visible; pointer-e
   box-shadow: 0 0 24px rgba(40,106,87,.08);
 }
 .orbit-ring-one { animation: orbit-spin 15s linear infinite; }
-.orbit-ring-two { width: 97%; border-color: rgba(200,94,61,.32); transform: rotateX(68deg) rotateZ(35deg); animation: orbit-spin-reverse 20s linear infinite; }
+.orbit-ring-two { width: 97%; border-color: rgba(82,104,217,.32); transform: rotateX(68deg) rotateZ(35deg); animation: orbit-spin-reverse 20s linear infinite; }
 .orbit-dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 22px rgba(40,106,87,.48); }
 .orbit-dot-one { top: 14%; left: 22%; }
-.orbit-dot-two { right: 12%; bottom: 25%; width: 8px; height: 8px; background: var(--gold); box-shadow: 0 0 20px rgba(200,94,61,.5); }
+.orbit-dot-two { right: 12%; bottom: 25%; width: 8px; height: 8px; background: var(--gold); box-shadow: 0 0 20px rgba(82,104,217,.5); }
 
 .welcome-copy { position: relative; z-index: 1; max-width: 640px; animation: welcome-copy-in .8s .15s both; }
 .welcome-kicker { display: flex; align-items: center; gap: 9px; color: var(--teal); font: .72rem 'JetBrains Mono', monospace; letter-spacing: .1em; }

@@ -45,6 +45,10 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <button class="theme-toggle fixed-theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+    <span class="theme-icon" aria-hidden="true">☾</span>
+  </button>
+
   <section class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeDescription">
     <div class="welcome-orbit" aria-hidden="true">
       <div class="orbit-ring orbit-ring-one"></div>
@@ -73,9 +77,6 @@
         </span>
       </a>
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
-          <span class="theme-icon" aria-hidden="true">☾</span>
-        </button>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
         <div class="nav-links" id="nav-links">
           <a href="#home">Profile</a><a href="#about">About</a><a href="#skills">Expertise</a><a href="#projects">Work</a><a href="#contact">Connect</a>
