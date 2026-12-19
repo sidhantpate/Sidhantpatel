@@ -166,26 +166,46 @@ document.addEventListener('DOMContentLoaded', () => {
   const formNote = document.getElementById('formNote') || document.querySelector('.form-message');
 
   if (form) {
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       const submitButton = form.querySelector('button[type="submit"]');
-      const buttonText = submitButton?.querySelector('.btn__text');
-      const originalText = buttonText?.textContent || submitButton?.textContent || 'Send message';
+      const originalButtonContent = submitButton?.innerHTML;
 
       if (submitButton) {
         submitButton.disabled = true;
-        if (buttonText) buttonText.textContent = 'Sending...';
-        else submitButton.textContent = 'Sending...';
+        submitButton.textContent = 'Sending...';
       }
+      if (formNote) formNote.textContent = '';
 
-      window.setTimeout(() => {
-        if (buttonText) buttonText.textContent = originalText;
-        else if (submitButton) submitButton.textContent = originalText;
-        if (submitButton) submitButton.disabled = false;
-        if (formNote) formNote.textContent = 'Thanks! This form is a front-end demo - connect it to Formspree, EmailJS, or a backend to receive real messages.';
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('https://contact-form-api.YOUR_SUBDOMAIN.workers.dev', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: formData.get('name'),
+            email: formData.get('email'),
+            message: formData.get('message')
+          })
+        });
+        const result = await response.json();
+
+        if (!response.ok || result?.success !== true) {
+          throw new Error(result?.error || result?.message || 'Unable to send your message. Please try again.');
+        }
+
+        if (formNote) formNote.textContent = result.message || 'Your message has been sent.';
         form.reset();
-      }, 900);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : '';
+        if (formNote) formNote.textContent = message || 'Unable to send your message. Please try again.';
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalButtonContent;
+        }
+      }
     });
   }
 
