@@ -83,12 +83,25 @@ export default {
     ].join("\r\n");
 
     try {
+      if (!env.EMAIL || typeof env.EMAIL.send !== "function") {
+        return jsonResponse(
+          { success: false, error: "EMAIL binding is not configured on this Worker." },
+          500,
+          origin
+        );
+      }
+
       const emailMessage = new EmailMessage(fromAddress, toAddress, rawEmail);
       await env.EMAIL.send(emailMessage);
       return jsonResponse({ success: true, message: "Your message has been sent." }, 200, origin);
     } catch (error) {
-      console.error("Failed to send portfolio contact email.", error);
-      return jsonResponse({ success: false, error: "Unable to send your message right now. Please try again later." }, 500, origin);
+      const details = error instanceof Error ? error.message : String(error);
+      console.error("Failed to send portfolio contact email.", details);
+      return jsonResponse(
+        { success: false, error: "Unable to send your message right now. Please try again later.", details },
+        500,
+        origin
+      );
     }
   }
 };
