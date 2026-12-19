@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try {
         const formData = new FormData(form);
-        const response = await fetch('https://contact-form-api.repairing.workers.dev', {
+        const response = await fetch('https://sidhantpatel.repairing.workers.dev', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
